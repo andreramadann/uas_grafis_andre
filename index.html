@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi Edukasi Rasi Bintang 3D</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <header id="app-header">
+        <h1>PETA BINTANG INTERAKTIF</h1>
+        <p>Klik pada rasi bintang untuk melihat informasi edukasi tradisional</p>
+    </header>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div id="control-panel">
+        <h3>Menu Rasi Bintang</h3>
+        <hr>
+        <div class="button-group">
+            <button id="btn-orion" class="nav-btn"> Orion (Waluku)</button>
+            <button id="btn-ursamajor" class="nav-btn"> Ursa Major (Biduk)</button>
+            <button id="btn-crux" class="nav-btn"> Crux (Gubuk Penceng)</button>
+            <button id="btn-cassiopeia" class="nav-btn"> Cassiopeia</button>
+            <button id="btn-scorpius" class="nav-btn"> Scorpius</button>
+        </div>
+
+        <hr>
+
+    </div>
+    <div id="welcome-overlay" class="welcome-overlay-hidden">
+    <div class="welcome-card">
+        <h3>Selamat Datang di Penjelajahan Rasi Bintang</h3>
+        <p>Gunakan kontrol di bawah ini untuk menavigasi ruang angkasa 3D:</p>
+        
+        <div class="instruction-grid">
+            <div class="instruction-item">
+                <span class="icon"></span>
+                <strong>Klik & Geser</strong>
+                <p>Putar sudut pandang kamera di sekitar Bumi</p>
+            </div>
+            <div class="instruction-item">
+                <span class="icon"></span>
+                <strong>Scroll Mouse</strong>
+                <p>Perbesar (Zoom In) atau perkecil (Zoom Out)</p>
+            </div>
+            <div class="instruction-item">
+                <span class="icon"></span>
+                <strong>Klik Bintang</strong>
+                <p>Pilih rasi bintang untuk memulai edukasi terpandu</p>
+            </div>
+        </div>
+
+        <button id="btn-start-explore">Mulai Penjelajahan</button>
+    </div>
+</div>
+<div id="tour-panel" style="position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 1000;">
+    <button id="btn-start-tour" style="background: linear-gradient(45deg, #ff4500, #ff8c00); border: none; color: white; padding: 10px 20px; font-size: 15px; font-weight: bold; border-radius: 20px; cursor: pointer; box-shadow: 0 4px 15px rgba(255,69,0,0.4); display: none;">
+         Mulai Tur Edukasi Rasi Bintang
+    </button>
+</div>
+
+    <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #03040b; /* Hitam pekat antariksa */
+    color: #f8fafc;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+canvas {
+    display: block;
+}
+
+/* =================================================== */
+/* 1. HEADER: FLOATING ISLAND (KIRI ATAS)              */
+/* =================================================== */
+#app-header {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    transform: none;
+    text-align: left;
+    z-index: 10;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.4) 100%);
+    padding: 16px 24px;
+    border-radius: 16px;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+#app-header h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    /* Gradasi teks putih ke biru es premium */
+    background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#app-header p {
+    margin: 4px 0 0;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #38bdf8; /* Aksen cyan solid */
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+/* =================================================== */
+/* 2. PANEL KONTROL: HORIZONTAL ISLAND (KANAN ATAS)    */
+/* =================================================== */
+#control-panel {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    /* Gradasi latar belakang panel yang lembut */
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(10, 15, 30, 0.7) 100%);
+    padding: 12px 20px;
+    border-radius: 30px; /* Melengkung sempurna seperti kapsul */
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    width: auto; /* Lebar otomatis mengikuti jumlah tombol */
+    z-index: 10;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 
+                0 0 20px rgba(56, 189, 248, 0.05); /* Glow halus */
+    
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Menyembunyikan judul panel & garis karena layout sudah berbentuk kapsul minimalis */
+#control-panel h3, 
+#control-panel hr {
+    display: none;
+}
+
+/* Tombol-tombol berjejer ke samping */
+.button-group {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+}
+
+.nav-btn {
+    /* Gradasi tombol bawaan yang super tipis */
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.6) 100%);
+    color: #cbd5e1;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.nav-btn:hover {
+    /* Gradasi menyala yang sangat berkelas saat disentuh kursor */
+    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+    border-color: #38bdf8;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.4);
+}
+
+/* Toggle ditempatkan manis di dalam ujung kapsul */
+.toggle-container {
+    margin-top: 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.1); /* Garis pemisah kecil */
+    padding-left: 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #94a3b8;
+}
+
+.toggle-container label {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+}
+
+.toggle-container label:hover {
+    color: #38bdf8;
+}
+
+/* =================================================== */
+/* 3. INFO LABEL: GLOWING POINTERS                     */
+/* =================================================== */
+.label-container {
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.label-container.show {
+    visibility: visible;
+}
+
+/* Garis penunjuk dengan gradasi memudar */
+.label-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 60px;
+    height: 1.5px;
+    background: linear-gradient(90deg, #38bdf8, rgba(56, 189, 248, 0));
+    transform-origin: left center;
+}
+
+.floating-info-card {
+    position: absolute;
+    left: 60px;
+    top: -30px;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(7, 10, 19, 0.95) 100%);
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    width: 240px;
+    pointer-events: auto;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+    transition: opacity 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    backdrop-filter: blur(8px);
+}
+
+.label-container.show .floating-info-card {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+.floating-info-card h4 {
+    margin: 0 0 6px 0;
+    color: #38bdf8;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.floating-info-card p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #cbd5e1;
+}
+
+/* =================================================== */
+/* 4. OVERLAY PENYAMBUTAN PREMIUM                      */
+/* =================================================== */
+#welcome-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(3, 4, 11, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+#welcome-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.welcome-card {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(9, 15, 32, 0.9) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), 
+                0 0 50px rgba(14, 165, 233, 0.1);
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 440px;
+    width: 85%;
+    text-align: center;
+    color: #f8fafc;
+}
+
+.welcome-card h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    background: linear-gradient(180deg, #ffffff 0%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.instruction-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 32px 0;
+    text-align: left;
+}
+
+.instruction-item {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 12px 16px;
+    border-radius: 14px;
+    transition: all 0.2s ease;
+}
+
+.instruction-item:hover {
+    background: rgba(56, 189, 248, 0.05);
+    border-color: rgba(56, 189, 248, 0.15);
+}
+
+.instruction-item .icon {
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.instruction-item strong {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.instruction-item p {
+    margin: 4px 0 0 0;
+    font-size: 12px;
+    color: #94a3b8;
+    grid-column: 2;
+}
+
+#btn-start-explore {
+    background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+    border: none;
+    color: #ffffff;
+    padding: 14px 44px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(14, 165, 233, 0.3);
+    transition: all 0.3s ease;
+}
+
+#btn-start-explore:hover {
+    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+    transform: scale(1.03);
+    box-shadow: 0 12px 25px rgba(14, 165, 233, 0.5);
+}
+
+#btn-start-explore:active {
+    transform: scale(0.98);
+}
